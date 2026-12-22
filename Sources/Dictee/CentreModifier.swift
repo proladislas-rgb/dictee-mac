@@ -190,7 +190,7 @@ struct EnteteCentre: View {
                 .accessibilityLabel("Reste ouvert")
                 .foregroundStyle(Color.white.opacity(0.5))
                 .opacity(m.epingle ? 1 : 0)
-                .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.25), value: m.epingle)
+                .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: m.epingle)
                 .accessibilityHidden(!m.epingle)
             }
             // « Outils › » : toujours, sauf si la ligne d'avis (passagère) ne lui laisse pas la place, mesurée (les points de page et le

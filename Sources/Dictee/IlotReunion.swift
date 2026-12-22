@@ -309,7 +309,7 @@ struct DirectReunionVue: View {
             }
         }
         .frame(width: z.width, height: z.height, alignment: .bottomLeading)
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.22), value: r.rattrapage.ouvert)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: r.rattrapage.ouvert)
     }
 
     @ViewBuilder private func liste(_ z: CGRect) -> some View {
@@ -328,7 +328,7 @@ struct DirectReunionVue: View {
                 }
                 .frame(width: z.width, height: CGFloat(p.hauteur), alignment: .topLeading)
                 .offset(y: decalage)
-                .animation(m.reduire || m.statique ? nil : .spring(response: 0.42, dampingFraction: 0.9), value: p.hauteur)
+                .animation(Mouvement.si(Mouvement.deplacement, reduire: m.reduire, statique: m.statique), value: p.hauteur)
             }
         }
         .frame(width: z.width, height: z.height, alignment: .bottomLeading)
@@ -541,7 +541,7 @@ struct BoutonReunion: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.93))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.15), value: style)
+        .animation(Mouvement.survol, value: style)
         .accessibilityLabel(etiquette)
     }
     private var fond: Color {

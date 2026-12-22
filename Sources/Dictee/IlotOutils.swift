@@ -90,7 +90,7 @@ struct PiluleOutil: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.92))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel(etiquette ?? titre)
     }
 }
@@ -548,7 +548,7 @@ struct CarteReformuler: View {
             }
         }
         .frame(width: IlotMoteur.largeur, height: IlotMoteur.hauteurMax, alignment: .topLeading)
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.2), value: r.phase)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: r.phase)
     }
 
     /// « Dernière dictée » | « Texte choisi » (maquette : un sélecteur à deux segments).
@@ -815,7 +815,7 @@ struct ZoneDicteeNote: View {
                     else { Image(systemName: "mic.fill").font(.system(size: 17, weight: .semibold)).foregroundStyle(.white) }
                 }
                 .frame(width: 42, height: 42)
-                .animation(m.statique || m.reduire ? nil : .easeOut(duration: 0.12), value: n)
+                .animation(Mouvement.si(Mouvement.survol, reduire: m.reduire, statique: m.statique), value: n)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ecrit ? "J\u{2019}écris la note\u{2026}" : "J\u{2019}écoute\u{2026}").font(.system(size: 14.5, weight: .bold)).foregroundStyle(.white)
                     Text(ecoute.texte.isEmpty ? (ecrit ? "Un instant" : "Parle, je m\u{2019}arrête après 2 s de silence") : ecoute.texte)

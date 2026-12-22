@@ -142,7 +142,7 @@ struct DicteesVue: View {
                         }
                     }
                     .onChange(of: m.selection) { _, id in
-                        if let id { withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) } }
+                        if let id { withAnimation(Mouvement.si(Mouvement.defilement)) { proxy.scrollTo(id) } }
                     }
                 }
             }

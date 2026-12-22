@@ -32,7 +32,7 @@ struct MiseAJourBandeVue: View {
 
     var body: some View {
         let g = bande.geometrie
-        let animation: Animation? = bande.reduire ? nil : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0.1)
+        let animation = bande.reduire ? Animation.easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0.1)
         ZStack(alignment: .top) {
             FormeEncoche(largeur: largeurBande, ruban: hauteurRuban, largeurRuban: largeurPleine, hauteurBande: g.hauteur, largeurCamera: g.largeur)
                 .fill(Color.black)
@@ -43,7 +43,6 @@ struct MiseAJourBandeVue: View {
         .frame(width: tailleFenetre.width, height: tailleFenetre.height, alignment: .top)
         .opacity(bande.reduire ? (bande.ouverte ? 1 : 0) : 1)
         .animation(animation, value: bande.ouverte)
-        .animation(.easeOut(duration: GeometrieEncoche.dureeFondu), value: bande.ouverte)
     }
 
     /// L'icône de Verbe à gauche, un petit point ambre à droite : rien au centre, c'est la caméra.
@@ -182,7 +181,7 @@ final class MiseAJourPanneau {
         f.ignoresMouseEvents = false
         f.orderFrontRegardless()
         etat.ouverte = false
-        withAnimation(reduire ? nil : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0.12)) { etat.ouverte = true }
+        withAnimation(reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0.12)) { etat.ouverte = true }
         suspendu = false
         redemarrerMinuterie(modele)
         Log.ecrire("mise à jour : proposition affichée sous l'encoche")
@@ -192,8 +191,8 @@ final class MiseAJourPanneau {
         minuterie?.cancel()
         souris = false
         guard etat.ouverte || fenetre?.isVisible == true else { return }
-        if animee, !reduire {
-            withAnimation(.spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0)) { etat.ouverte = false }
+        if animee {
+            withAnimation(reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0)) { etat.ouverte = false }
             let item = DispatchWorkItem { [weak self] in
                 guard let self, !self.etat.ouverte else { return }
                 self.fenetre?.orderOut(nil)

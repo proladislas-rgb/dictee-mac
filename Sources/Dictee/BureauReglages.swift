@@ -140,7 +140,7 @@ struct ReglagesBureauVue: View {
 
     private func defiler(_ proxy: ScrollViewProxy) {
         guard let a = nav.defilerVers else { return }
-        withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo(a, anchor: .center) }
+        withAnimation(Mouvement.si(Mouvement.glissement)) { proxy.scrollTo(a, anchor: .center) }
         nav.defilerVers = nil
     }
 
@@ -196,7 +196,7 @@ struct ReglagesBureauVue: View {
         GroupeReglages(titre: "Apparence") {
             HStack(spacing: 14) {
                 ForEach(ApparenceBureau.allCases, id: \.self) { a in
-                    Button { withAnimation(.easeInOut(duration: 0.3)) { apparence.choix = a } } label: {
+                    Button { withAnimation(Mouvement.glissement) { apparence.choix = a } } label: {
                         VStack(spacing: 6) {
                             VignetteApparence(apparence: a)
                                 .overlay(RoundedRectangle(cornerRadius: 9, style: .continuous).strokeBorder(apparence.choix == a ? TonsBureau.bleu : Color.primary.opacity(0.15),

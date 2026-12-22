@@ -201,7 +201,7 @@ final class PanneauCompact {
         f.setFrame(cadre, display: false)
         f.orderFrontRegardless()
         f.makeKey()
-        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0.1)) {
+        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0.1)) {
             apparition.visible = true
         }
         installerMoniteur()
@@ -216,7 +216,7 @@ final class PanneauCompact {
         surChangementEtat(false)
         let f = fenetre
         if animee {
-            withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0)) {
+            withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0)) {
                 apparition.visible = false
             }
             let item = DispatchWorkItem { [weak self] in

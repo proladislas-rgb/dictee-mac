@@ -166,7 +166,7 @@ struct PriseEnMainVue: View {
                 .fill(LinearGradient(colors: TeintesAccueil.voile(sombre: schema == .dark), startPoint: .topLeading, endPoint: .bottomTrailing))
         }
         .verre(RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .animation(.spring(duration: 0.5, bounce: 0.15), value: m.etape)
+        .animation(Mouvement.si(Mouvement.accueil, reduire: apparition.reduire), value: m.etape)
         .offset(y: apparition.visible || apparition.reduire ? 0 : -44)
         .scaleEffect(apparition.visible || apparition.reduire ? 1 : 0.94, anchor: .top)
         .opacity(apparition.visible ? 1 : 0)
@@ -441,7 +441,7 @@ final class PriseEnMain {
         NSApp.activate(ignoringOtherApps: true)
         f.orderFrontRegardless()
         f.makeKey()
-        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0.1)) { apparition.visible = true }
+        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0.1)) { apparition.visible = true }
         abonnement = modele.$etape.dropFirst().sink { [weak self] e in if e == .essai { self?.reactiver() } }
         minuteur?.invalidate()
         minuteur = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
@@ -459,7 +459,7 @@ final class PriseEnMain {
         minuteur?.invalidate(); minuteur = nil
         if fait { Settings.premierLancementFait = true }
         let f = fenetre
-        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: 0)) { apparition.visible = false }
+        withAnimation(apparition.reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: 0)) { apparition.visible = false }
         DispatchQueue.main.asyncAfter(deadline: .now() + GeometrieEncoche.dureeMouvement + 0.08) { [weak self] in
             guard let self, !self.apparition.visible else { return }
             f?.orderOut(nil)

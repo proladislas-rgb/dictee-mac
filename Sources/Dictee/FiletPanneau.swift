@@ -24,7 +24,7 @@ final class FiletPanneau {
 
     private var reduireLesAnimations: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
     private func ressort(rebond: Double) -> Animation {
-        reduireLesAnimations ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: rebond)
+        reduireLesAnimations ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.ouverture(rebond: rebond)
     }
 
     // MARK: ouvrir / fermer

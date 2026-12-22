@@ -306,7 +306,7 @@ struct ChampDicteesIlot: View {
         .contentShape(Capsule())
         .onTapGesture { if !d.rechercheActive { m.surAction(.dicteesClavier(true)) } }
         .onHover { survol = $0 }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.15), value: actif)
+        .animation(Mouvement.si(Mouvement.survol, reduire: m.reduire, statique: m.statique), value: actif)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Rechercher dans les dictées")
         .accessibilityValue(d.requete)
@@ -443,7 +443,7 @@ struct LigneDicteeIlot: View, Equatable {
         .onTapGesture { m.surAction(.dicteeCopier(e.id)) }
         // le survol s'allume d'un coup, sans fondu (comme les listes du Mac) : chaque image d'un fondu redessine toute la forme de l'îlot
         // sur le processeur (≈ 10 ms) ; en se promenant sur la liste, les fondus s'enchaînaient et occupaient le fil principal
-        .animation(animer ? .easeOut(duration: 0.18) : nil, value: copie)
+        .animation(animer ? Mouvement.fondu : nil, value: copie)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(Self.formatHeure.string(from: e.date)), \(e.texte)\(e.appNom.map { ", \($0)" } ?? "")")
         .accessibilityHint("Un clic copie la dictée")

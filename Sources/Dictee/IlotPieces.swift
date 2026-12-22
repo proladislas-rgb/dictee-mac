@@ -90,7 +90,7 @@ struct AppuiIlot: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? echelle : 1)
-            .animation(configuration.isPressed ? .easeOut(duration: 0.08) : .spring(response: 0.38, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(Mouvement.si(configuration.isPressed ? Mouvement.enfoncement : Mouvement.presse), value: configuration.isPressed)
     }
 }
 
@@ -114,7 +114,7 @@ struct BoutonNu: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.86))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.15), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel(etiquette)
     }
 }
@@ -169,7 +169,7 @@ struct CapIlot: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.92))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel(etiquette ?? titre)
     }
 }
@@ -325,7 +325,7 @@ struct BarreLecture: View {
                             })
                     }
                     .frame(height: 20)
-                    .animation(.spring(response: 0.32, dampingFraction: 0.78), value: actif)
+                    .animation(Mouvement.si(Mouvement.reponse, reduire: lecture.reduire, statique: lecture.statique), value: actif)
                     .onHover { survol = $0 }
                     .accessibilityElement()
                     .accessibilityLabel("Position")

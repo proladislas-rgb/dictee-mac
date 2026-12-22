@@ -577,7 +577,7 @@ struct ColonneReunions: View {
                         }
                         .padding(.bottom, 8)
                     }
-                    .onChange(of: m.ouverte) { _, id in if let id { withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) } } }
+                    .onChange(of: m.ouverte) { _, id in if let id { withAnimation(Mouvement.si(Mouvement.defilement)) { proxy.scrollTo(id) } } }
                 }
             }
             Spacer(minLength: 0)
@@ -699,7 +699,7 @@ struct NoteReunionVue: View {
                     .onChange(of: m.allerA?.jeton) { _, _ in
                         guard let a = m.allerA, r.segments.indices.contains(a.index) else { return }
                         // « Réduire les animations » : on saute au moment, sans glisser
-                        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .easeInOut(duration: 0.35)) {
+                        withAnimation(Mouvement.si(Mouvement.glissement)) {
                             proxy.scrollTo(r.segments[a.index].id, anchor: UnitPoint(x: 0.5, y: 0.3))
                         }
                     }

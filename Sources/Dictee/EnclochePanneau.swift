@@ -48,7 +48,7 @@ final class EnclochePanneau {
     /// Ressort amorti de 200 ms, interruptible : une nouvelle animation repart de l'état courant. Sans expansion
     /// quand « Réduire les animations » est actif (l'apparition est alors un fondu).
     private func ressort(rebond: Double) -> Animation? {
-        reduireLesAnimations ? nil : .spring(duration: GeometrieEncoche.dureeMouvement, bounce: rebond)
+        reduireLesAnimations ? nil : Mouvement.ouverture(rebond: rebond)
     }
 
     // MARK: ouvrir / fermer

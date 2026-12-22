@@ -296,7 +296,7 @@ struct IlotCalques: View {
             }
             .frame(width: c.largeurIcone, height: c.coteSymbole)
             .scaleEffect(c.source != nil && m.miniatureSurvolee ? 1.15 : 1)
-            .animation(m.reduire ? nil : .spring(response: 0.25, dampingFraction: 0.75), value: m.miniatureSurvolee)
+            .animation(Mouvement.si(Mouvement.reponse, reduire: m.reduire), value: m.miniatureSurvolee)
             .glisserFichier(c.glisser, m)
             // une source AppKit (comme les tuiles de l'étagère) : `onDrag` de SwiftUI ne part jamais ici, le geste de la forme
             // (DragGesture(minimumDistance: 0)) prend la souris avant lui. Le clic simple aussi passe par cette vue (il ouvre l'étagère) :
@@ -672,7 +672,7 @@ struct LectureVoyageurs: View {
             .accessibilityHidden(true)
         }
         // carré → 16:9 (la miniature arrive après l'icône de l'app) : la pochette s'élargit au lieu de sauter
-        .animation(m.reduire || m.statique ? nil : .spring(response: 0.36, dampingFraction: 0.86), value: large)
+        .animation(Mouvement.si(Mouvement.deplacement, reduire: m.reduire, statique: m.statique), value: large)
     }
 }
 
@@ -721,9 +721,9 @@ struct LectureEtendue: View {
                     .posee(CGRect(x: w - md - (40 + gs) / 2, y: b + 125, width: 40, height: 40), m.aspect(v, rang: 3), ancre: .center)
             }
         }
-        .animation(m.reduire ? nil : .easeOut(duration: 0.24), value: titre)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire), value: titre)
         // une miniature 16:9 qui arrive après l'icône carrée : le titre glisse au lieu de sauter de 56 pt
-        .animation(m.reduire || m.statique ? nil : .spring(response: 0.36, dampingFraction: 0.86), value: lecture.pochetteLarge)
+        .animation(Mouvement.si(Mouvement.deplacement, reduire: m.reduire, statique: m.statique), value: lecture.pochetteLarge)
     }
 }
 
@@ -871,7 +871,7 @@ struct IlotVue: View {
         }
         .frame(width: IlotMoteur.largeur, height: IlotMoteur.hauteurMax, alignment: .topLeading)
         .scaleEffect(m.presse ? 1.015 : 1, anchor: .top)
-        .animation(m.reduire ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: m.presse)
+        .animation(Mouvement.si(Mouvement.presse, reduire: m.reduire), value: m.presse)
         .offset(x: CGFloat(m.secousse.x))
         .opacity(m.cache && m.courante == .repos && m.geo.allSatisfy(\.fini) ? 0 : 1)
     }
@@ -945,7 +945,7 @@ struct BoutonRondIlot: View {
     private struct Style: ButtonStyle {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label.scaleEffect(configuration.isPressed ? 0.9 : 1)
-                .animation(.spring(duration: 0.18, bounce: 0.2), value: configuration.isPressed)
+                .animation(Mouvement.si(Mouvement.presse), value: configuration.isPressed)
         }
     }
     var body: some View {
@@ -983,7 +983,7 @@ struct BoutonFermerCompte: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.88))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel("Fermer")
         .accessibilityHint("Les fichiers restent partis")
     }

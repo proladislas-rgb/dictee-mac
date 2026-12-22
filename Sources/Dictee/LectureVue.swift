@@ -18,7 +18,7 @@ struct BoutonLecture: View {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
                 .scaleEffect(configuration.isPressed ? 0.9 : 1)
-                .animation(.spring(duration: 0.18, bounce: 0.2), value: configuration.isPressed)
+                .animation(Mouvement.si(Mouvement.presse), value: configuration.isPressed)
         }
     }
 
@@ -111,7 +111,7 @@ struct MiniatureLectureVue: View {
         .onHover { survol = $0 }
         .scaleEffect(0.82 + 0.18 * presence)
         .opacity(Double(min(1, max(0, presence))))
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel("Reprendre la lecture")
     }
 }

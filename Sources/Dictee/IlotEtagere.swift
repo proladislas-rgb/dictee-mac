@@ -603,7 +603,7 @@ struct TuileEtagere: View {
                         .accessibilityLabel("Retirer \(fichier.nom) de l\u{2019}étagère")
                     }
                 }
-                .animation(.easeOut(duration: 0.12), value: survol)
+                .animation(Mouvement.survol, value: survol)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel(fichier.nom + (fichier.nouveau ? ", nouveau" : ""))
                 .accessibilityAddTraits(.isButton)
@@ -741,7 +741,7 @@ struct ZoneDepotVue<Glyphe: View>: View {
                 }
             }
             .scaleEffect(survolee && animer ? 1.02 : 1)
-            .animation(animer ? .spring(response: 0.3, dampingFraction: 0.72) : nil, value: survolee)
+            .animation(animer ? Mouvement.reponse : nil, value: survolee)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(titre + " : " + sous)
     }
@@ -977,7 +977,7 @@ struct InterrupteurIlot: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .animation(animer ? .spring(response: 0.28, dampingFraction: 0.8) : nil, value: actif)
+        .animation(animer ? Mouvement.reponse : nil, value: actif)
         .accessibilityLabel(etiquette)
         .accessibilityValue(actif ? "Allumé" : "Éteint")
         .accessibilityAddTraits(.isToggle)
@@ -1021,7 +1021,7 @@ struct RangeeEtagere: View {
             // un clic (sans glisser) ouvre la carte Étagère, comme le chevron : « Tout » n'est jamais un bouton qui ne fait rien
             .overlay { if !m.statique { SourceFichiers(fichiers: f, m: m, clic: { m.epinglerLeCentre(); m.ouvrirEtagere() }, survol: { survolTout = $0 },
                                                        etiquette: "Glisser les \(EtagereIlot.resume(f.count)) d\u{2019}un coup, ou ouvrir l\u{2019}étagère") } }
-            .animation(.easeOut(duration: 0.12), value: survolTout)
+            .animation(Mouvement.survol, value: survolTout)
             Rectangle().fill(Color.white.opacity(0.14)).frame(width: 1, height: 34).padding(.horizontal, (Self.separateur - 1) / 2)
             ForEach(montres) { x in
                 VStack(spacing: 4) {
@@ -1049,7 +1049,7 @@ struct RangeeEtagere: View {
         .frame(width: largeur, height: CGFloat(DispositionCentre.rangeeEtagere))
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(depot ? CouleursIlot.bleu.opacity(0.22) : Color.white.opacity(0.08)))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(depot ? 0.85 : 0), lineWidth: 1.5))
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.2), value: depot)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: depot)
     }
 }
 

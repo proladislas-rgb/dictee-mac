@@ -36,10 +36,10 @@ struct DicteesFenetreVue: View {
                         .padding(.bottom, 12)
                     }
                     .onChange(of: m.selection) { _, id in
-                        if let id { withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) } }
+                        if let id { withAnimation(Mouvement.si(Mouvement.defilement)) { proxy.scrollTo(id) } }
                     }
                     .onChange(of: m.developpee) { _, id in
-                        if let id { withAnimation(.easeOut(duration: 0.12)) { proxy.scrollTo(id) } }
+                        if let id { withAnimation(Mouvement.si(Mouvement.defilement)) { proxy.scrollTo(id) } }
                     }
                 }
             }

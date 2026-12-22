@@ -407,7 +407,7 @@ struct LigneSecondBrain<Contenu: View>: View {
         }
         .frame(height: PlanSecondBrain.ligne)
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(etiquette)
         .accessibilityAddTraits(.isButton)

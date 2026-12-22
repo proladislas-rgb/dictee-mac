@@ -49,7 +49,7 @@ struct BureauVue: View {
                 .allowsWindowActivationEvents(true)
             BarreBureau(nav: nav, apparence: apparence, preparer: actions.preparer)
         }
-        .animation(.easeOut(duration: 0.22), value: cle)
+        .animation(Mouvement.fondu, value: cle)
         .ignoresSafeArea()
         .environment(\.colorScheme, apparence.sombre ? .dark : .light)
         // Le micro réellement utilisé peut changer (casque branché) : relu de temps en temps, seulement fenêtre à l'écran (la vue
@@ -144,7 +144,7 @@ struct BarreBureau: View {
             ForEach(PageBureau.allCases) { p in
                 let choisi = nav.page == p
                 Button {
-                    withAnimation(reduire ? nil : .spring(duration: 0.45, bounce: 0.18)) { nav.aller(p) }
+                    withAnimation(Mouvement.si(Mouvement.reponse, reduire: reduire)) { nav.aller(p) }
                     preparer(nil, p)
                 } label: {
                     Text(p.rawValue)
@@ -171,7 +171,7 @@ struct BarreBureau: View {
     }
 
     private var boutonApparence: some View {
-        Button { withAnimation(.easeInOut(duration: 0.35)) { apparence.basculer() } } label: {
+        Button { withAnimation(Mouvement.glissement) { apparence.basculer() } } label: {
             ZStack {
                 // le soleil tourne et rapetisse en laissant la place à la lune (un simple fondu avec « Réduire les animations »)
                 Image(systemName: "sun.max").opacity(apparence.sombre ? 0 : 1)

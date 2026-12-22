@@ -310,7 +310,7 @@ struct ChampBibliothequeIlot: View {
         .contentShape(Capsule())
         .onTapGesture { if !b.rechercheActive { m.surAction(.bibliothequeClavier(true)) } }
         .onHover { survol = $0 }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.15), value: actif)
+        .animation(Mouvement.si(Mouvement.survol, reduire: m.reduire, statique: m.statique), value: actif)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Rechercher dans la bibliothèque")
         .accessibilityValue(b.requete)
@@ -351,7 +351,7 @@ private struct PuceBibliotheque: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.92))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel("Filtre : \(titre)")
         .accessibilityAddTraits(choisie ? .isSelected : [])
     }
@@ -467,7 +467,7 @@ struct LigneBibliothequeIlot: View {
         // un clic ouvre le fichier ; pendant un choix, il choisit (ou ne choisit plus)
         .onTapGesture { if choix { b.basculerChoix(e.id) } else { m.surAction(.bibliothequeOuvrir(e.id)) } }
         .glisserFichier(URL(fileURLWithPath: e.chemin), m)
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.si(Mouvement.survol, reduire: m.reduire, statique: m.statique), value: survol)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("\(e.nom), \(BibliothequeIlot.detail(e, maintenant: b.maintenant()))\(e.epinglee ? ", épinglé" : "")")
         .accessibilityAddTraits(.isButton)
@@ -573,7 +573,7 @@ private struct LienPied: View {
         }
         .buttonStyle(.plain)
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.15), value: survol)
+        .animation(Mouvement.survol, value: survol)
     }
 }
 
@@ -602,7 +602,7 @@ struct PoigneeGlisser: View {
                 return b.fichiersChoisis.map { (URL(fileURLWithPath: $0.chemin), mo?.icone($0) ?? SignetsEtagere.iconeDuType($0.chemin)) }
             }, surDebut: { b.tire = true; m.glisserSortantCommence() }, surFin: { b.glisserFini(depose: $0) }) }
         }
-        .animation(m.reduire || m.statique ? nil : .spring(response: 0.3, dampingFraction: 0.8), value: b.tire)
+        .animation(Mouvement.si(Mouvement.reponse, reduire: m.reduire, statique: m.statique), value: b.tire)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Glisser les \(n) fichiers choisis vers une app")
     }

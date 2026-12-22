@@ -71,13 +71,13 @@ final class LectureMiniature {
         f.alphaValue = invisible ? 0 : 1
         f.ignoresMouseEvents = invisible
         f.orderFrontRegardless()
-        withAnimation(reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : .easeOut(duration: 0.28)) { etat.presence = 1 }
+        withAnimation(reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.fondu) { etat.presence = 1 }
     }
 
     func retirer() {
         guard let f = fenetre, f.isVisible else { etat.presence = 0; return }
         f.ignoresMouseEvents = true
-        withAnimation(.easeOut(duration: reduire ? GeometrieEncoche.dureeFondu : 0.2)) { etat.presence = 0 }
+        withAnimation(reduire ? .easeOut(duration: GeometrieEncoche.dureeFondu) : Mouvement.fondu) { etat.presence = 0 }
         let item = DispatchWorkItem { [weak self] in
             guard let self, self.etat.presence < 0.01 else { return }
             self.fenetre?.orderOut(nil)

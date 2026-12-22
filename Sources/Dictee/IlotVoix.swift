@@ -366,7 +366,7 @@ struct EcranVoix: View {
                 Text(genre?.libelle ?? "").font(.system(size: 13, weight: .semibold)).tracking(-0.1).foregroundStyle(.white).lineLimit(1).fixedSize()
             }
             .frame(maxWidth: .infinity)
-            .opacity(genre == nil ? 0 : 1).offset(y: genre == nil ? -4 : 0)
+            .opacity(genre == nil ? 0 : 1).offset(y: genre == nil && !m.reduire ? -4 : 0)
             .animation(anime ? arrive : nil, value: genre)
             .posee(PlanVoix.libelle(g), m.aspect(v, rang: 2), ancre: .center)
         }

@@ -266,7 +266,7 @@ struct LucarneLibreVue: View {
         }
         .frame(width: t.width, height: t.height, alignment: .topLeading)
         .scaleEffect(m.presse ? 1.015 : 1, anchor: centre)
-        .animation(m.reduire ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: m.presse)
+        .animation(Mouvement.si(Mouvement.presse, reduire: m.reduire), value: m.presse)
         // le bourdonnement d'une alerte, comme dans l'encoche
         .offset(x: CGFloat(m.secousse.x))
         // une dictée l'efface, comme dans l'encoche (décision C du plan)

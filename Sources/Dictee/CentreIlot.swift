@@ -366,10 +366,10 @@ struct CentreVue: View {
                     .zIndex(5)
             }
         }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.12), value: m.bulleAide)
+        .animation(Mouvement.si(Mouvement.survol, reduire: m.reduire, statique: m.statique), value: m.bulleAide)
         .frame(width: IlotMoteur.largeur, height: IlotMoteur.hauteurMax, alignment: .topLeading)
         .coordinateSpace(name: Self.espace)
-        .animation(m.reduire || m.statique ? nil : .spring(response: 0.32, dampingFraction: 0.82), value: m.dispositionDe(page))
+        .animation(Mouvement.si(Mouvement.deplacement, reduire: m.reduire, statique: m.statique), value: m.dispositionDe(page))
     }
 
     /// Les ronds ; sur la page Outils, « Encore 52 min » sous « Garder éveillé » se relit à chaque minute (seulement pendant que la page
@@ -421,7 +421,7 @@ struct CentreVue: View {
                 if let gl = glisse { viser(gl.x - gl.prise) }
             }
             .onEnded { _ in
-                if m.reduire || m.statique { glisse = nil } else { withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { glisse = nil } }
+                withAnimation(Mouvement.si(Mouvement.reponse, reduire: m.reduire, statique: m.statique)) { glisse = nil }
             }
     }
 
@@ -629,7 +629,7 @@ struct TuileRonde<Glyphe: View>: View {
                 Button(action: action) { contenu }
                     .buttonStyle(AppuiIlot(echelle: 0.94))
                     .onHover { survol = $0 }
-                    .animation(.easeOut(duration: 0.15), value: survol)
+                    .animation(Mouvement.survol, value: survol)
             }
         }
         .accessibilityElement(children: edition ? .contain : .combine)
@@ -729,7 +729,7 @@ struct PiluleCentre: View {
         }
         .buttonStyle(AppuiIlot(echelle: 0.92))
         .onHover { survol = $0 }
-        .animation(.easeOut(duration: 0.12), value: survol)
+        .animation(Mouvement.survol, value: survol)
         .accessibilityLabel(etiquette)
     }
 }
@@ -833,7 +833,7 @@ struct CaseMinuteur: View {
             }
             .padding(.horizontal, Self.cote).padding(.top, Self.haut).padding(.bottom, 11)
         }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.18), value: onglet)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: onglet)
     }
 
     /// En haut à droite : le temps du minuteur (onglet Minuteur), ou le jour du réveil (« demain »), s'il tient.
@@ -1056,7 +1056,7 @@ struct CaseEtagere: View {
             }
             .padding(.horizontal, 14).padding(.vertical, 11)
         }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.2), value: depot)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: depot)
     }
 
     /// Sous le nom du fichier : la phrase la plus longue qui tient (la case est plus étroite à côté du Minuteur), jamais coupée.
@@ -1163,7 +1163,7 @@ struct PiedCarte: View {
             }
             .foregroundStyle(Color.white.opacity(0.45))
             .opacity(m.aideCentre && Self.aideTient(g, v) ? 1 : 0)
-            .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.3), value: m.aideCentre)
+            .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: m.aideCentre)
             .aspectIlot(m.aspect(ExtraIlot.pied, rang: 2), ancre: .leading)
             .accessibilityHidden(true)
             Spacer(minLength: 0)
@@ -1224,7 +1224,7 @@ struct PointsCartes: View {
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .animation(m.reduire || m.statique ? nil : .easeOut(duration: 0.2), value: m.carteCourante)
+        .animation(Mouvement.si(Mouvement.fondu, reduire: m.reduire, statique: m.statique), value: m.carteCourante)
         .posee(CGRect(x: p0.x - Self.largeur / 2, y: p0.y - Self.pas / 2, width: Self.largeur, height: Self.pas * CGFloat(pile.count)),
                m.aspect(ExtraIlot.points), ancre: .center)
     }
