@@ -6,6 +6,8 @@ import DicteeCore
 final class EveilFactice: PiloteEveil {
     private(set) var actif = false
     var gardes = 0, rendus = 0
+    var capotFerme = false
+    var surCapot: (() -> Void)?
     func garder(raison: String) -> Bool { actif = true; gardes += 1; return true }
     func rendre() { if actif { rendus += 1 }; actif = false }
 }
@@ -164,6 +166,18 @@ extension IlotEssai {
         verifier(c.titreMenuEveil == "Rendre la veille au Mac (gardé éveillé : sans limite)" && eveil.actif, "« Jusqu'à l'arrêt » : « \(c.titreMenuEveil ?? "-") »")
         c.arreterEveil(journal: "menu (essai)")
         verifier(!eveil.actif && m.eveil == nil, "« Rendre la veille au Mac » (menu) : rendu")
+        // capot fermé : la veille revient plus tôt (20 %), ou si le Mac chauffe
+        clic(PanneauEveil.pointPilule(0, m), 0.6)
+        c.eveilSelonEnergie(EnergieIlot(pourcent: 18, secteur: false, enCharge: false))
+        verifier(eveil.actif, "capot ouvert, batterie à 18 % : toujours gardé éveillé")
+        eveil.capotFerme = true; c.eveilSelonCapot(chaleur: .nominal)
+        verifier(!eveil.actif && m.eveil == nil, "le capot se ferme à 18 % : rendu tout de suite")
+        clic(PanneauEveil.pointPilule(0, m), 0.6)
+        c.eveilSelonEnergie(EnergieIlot(pourcent: 60, secteur: false, enCharge: false)); c.eveilSelonCapot(chaleur: .fair)
+        verifier(eveil.actif && eveil.surCapot != nil, "capot fermé à 60 %, Mac tiède : gardé éveillé")
+        c.eveilSelonCapot(chaleur: .serious)
+        verifier(!eveil.actif && m.eveil == nil, "capot fermé, Mac trop chaud : rendu")
+        eveil.capotFerme = false
         clic(PanneauEveil.pointPilule(0, m), 0.6)
         verifier(eveil.actif && m.eveil?.duree == .uneHeure, "« 1 h » de nouveau (pour la suite de l'essai)")
 

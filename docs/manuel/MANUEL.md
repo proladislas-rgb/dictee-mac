@@ -338,7 +338,7 @@ Clique sur **Outils ›** dans le Centre : une deuxième page, avec quatre outil
 
 ![La page Outils](images/13-outils.png)
 
-- **Garder éveillé** : empêche le Mac de s'endormir 1 h, 2 h, ou jusqu'à l'arrêt.
+- **Garder éveillé** : empêche le Mac de s'endormir 1 h, 2 h, ou jusqu'à l'arrêt, même capot fermé (l'écran s'éteint, le Mac continue). La veille normale revient à la fin, si la batterie passe sous 20 % capot fermé, ou si le Mac chauffe trop. Ne le range pas dans un sac pendant ce temps.
 - **Presse-papiers** : les 5 derniers éléments copiés. **Coller** ou copier de nouveau. « Rien ne quitte ce Mac », et **Tout effacer** vide la liste.
 - **Reformuler** : choisis la dernière dictée ou un texte, puis **Plus pro**, **Plus court** ou **En anglais**. **Remplacer** remet le texte reformulé à la place, **Copier** le copie. Ce texte passe par Groq, comme la remise au propre.
 - **Notes** : **Dicter une note** (clique et parle, Voxile s'arrête quand tu te tais). Les notes sont gardées sur ton Mac, et un bouton les envoie dans l'app Notes.

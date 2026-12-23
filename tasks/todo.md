@@ -165,6 +165,7 @@ Hugues : « il déconne, c'est horrible », « je retrouve pas du tout l'expéri
 
 ## Plus tard — idées de l'îlot (Hugues 10/11 soir : « on fera ça plus tard, il y a déjà des choses dessus »)
 - [ ] « Garder éveillé » ☕ dans l'îlot : 5e tuile de l'accueil (2 h / 4 h / ∞), tasse + temps restant dans l'aile, écran fermé compris (`pmset disablesleep` via règle sudoers limitée, `displaysleepnow` à la fermeture) ; veille TOUJOURS rendue si Verbe quitte ou plante ; option « tant que Claude ou Codex travaille ». Inspiration : LidAwake (sans licence → tout réécrire).
+  → 23/12 : capot fermé compris (pmset disablesleep, règle sudoers limitée, mot de passe une fois ; écran éteint à la fermeture ; rendu à 20 % de batterie, si le Mac chauffe, si Voxile s'arrête ou plante). Vu : 3 s capot fermé sans veille ; reste à confirmer sur plusieurs minutes. La désinstallation de Voxile n'enlève pas encore /etc/sudoers.d/voxile-capot.
 - [ ] Réveils et minuteurs de l'app Horloge d'Apple affichés dans l'îlot (lecture seule, base `group.com.apple.mobiletimerd/local.sqlite`, non officiel).
 - [ ] Commande dictée « réveil / minuteur / réveille-moi à 9 h » (aujourd'hui seules les durées sont comprises) ; idéalement créer le vrai réveil dans Horloge via Raccourcis (à vérifier).
 - Maquette d'abord (tasse + réveil + phrase), puis construction.

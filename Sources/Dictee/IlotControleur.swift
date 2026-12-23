@@ -62,6 +62,8 @@ final class IlotControleur {
     // MARK: les Outils (OutilsControleur.swift) : tout ce qui touche au système est injectable (l'essai remplace tout)
     /// Garder éveillé : les assertions d'IOKit, et le réveil unique de l'échéance.
     var eveilPilote: PiloteEveil = EveilSysteme()
+    /// La dernière batterie vue (à la fermeture du capot, le seuil change).
+    var derniereEnergie: EnergieIlot?
     var reveilEveil: DispatchWorkItem?
     /// Le presse-papiers : l'historique (en mémoire), ce qu'il faut pour recopier chaque élément, le dernier compteur vu (nil : jamais lu).
     var pressePapiers: PilotePressePapiers = PressePapiersSysteme()
